@@ -1,5 +1,5 @@
 Sidebar items:
 
-* one
+* [ReleaseNotes](/ReleaseNotes.md)
 * two
 * three
