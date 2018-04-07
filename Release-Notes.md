@@ -42,9 +42,9 @@ the network layer and it is similar to the `DeviceInfoCache` at the application
 layer.  A well-known set of functions are called for finding out routing paths
 for downstream packets and updating paths for upstream packets.
 
-There is a queue of APDU's waiting path discovery in `pending_nets`.  It has
-not been determined to signal "no path" back to the application when the
-discovery process times out.
+There is a queue of APDU's waiting path discovery in `pending_nets`.  There is
+(currently) no signal back to the application when the discovery process times
+out.
 
 ### LocalDeviceObject moved
 
@@ -63,7 +63,20 @@ from bacpypes.local.device import LocalDeviceObject
 ```
 
 Similarly, the `CurrentPropertyList` class that was in the `bacpypes.service.object`
-module is now in the `bacpypes.local.object` module.
+module is now in the `bacpypes.local.object` module because it belongs with
+local implementations of objects.
+
+### Local File Objects Moved
+
+The `LocalRecordAccessFileObject` and `LocalStreamAccessFileObject` classes
+have moved to the `bacpypes.local.file` module.
+
+### New LocalScheduleObject Class
+
+There is an implementation of a `LocalScheduleObject` in the `bacpypes.local.sched`
+module.  It includes a companion class, an "interpreter" that is a task that
+keeps the present value current.  It does not support writing to or overriding
+objects outside of the local device context.
 
 ### Automatic Protocol Services Supported
 
@@ -80,7 +93,20 @@ the protocol services supported and set that in the device object.
 This functionality has been rolled into the `LocalDeviceObject` so this code
 must be removed.
 
-## 0.16.7
+### Traffic Log
 
-This is a long line of text.
+There is a new `traffic_log` attribute in the VLAN networking that can reference
+a function to call to log each of the PDUs that the network will process.  This
+was added to make debugging tests easier.
+
+### Sample Applications
+
+All of the sample applications have been updated with the changes listed above.
+
+There is a new `LocalScheduleObject.py` sample application that tests for
+specific dates and times in a variety of schedule objects.  The sample schedules
+could be used for additional, more detailed, and better coverage tests.
+
+The `ReadWriteProperty.py` sample application has a funky interpreter for making
+sure values being written can be coerced into appropriate values.
 
