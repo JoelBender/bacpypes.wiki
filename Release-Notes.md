@@ -56,6 +56,24 @@ this function at startup) which announces its network topology information.
 
 The `covPeriod` property is now supported for the `PulseConverterObject`.
 
+## Fixed Size Arrays
+
+There is now support for fixed length arrays.  The `ArrayOf()` function,
+which returns a class that is a subclass of `Array`, now has two additional
+parameters, a `fixed_length` with constrains the array to a specific number
+of elements and a `prototype` for initializing array elements.
+
+The simplest example is an `ArrayOf(Integer, fixed_length=3)` which is just
+what it looks like.  The `PriorityArray` is a little more interesting because
+each element of the array is a `PriorityValue` which is a `Choice`.  So in that
+case, since the array elements cannot be `None`, the prototype is cloned into
+new array elements.
+
+The `prototype` parameter is also used for variable length arrays, so when the
+array is extended (by increasing the length, writing to array index zero which
+are BACnet array semantics) the additional elements are deep copies of the
+prototype.
+
 ## 0.17.4
 
 This section unintentionally left blank.
