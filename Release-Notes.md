@@ -48,6 +48,13 @@ To take advantage of this new set of configuration options, there is a new
 `ConfigArgumentParser` but uses a `--json` parameter rather than an `--ini`
 parameter.  JSON files can contain much richer content than INI files.
 
+### Commandable (#224)
+
+In the `bacpypes.local.object` module there are now "commandable" classes
+that implement the side effects of writing to a priority array.  Some of the
+possible classes like `BinaryLightingOutputCmdObject` and `ChannelCmdObject`
+still need implementations.
+
 ### Router Info Cache (#213)
 
 The routing information cache which contains the relationship between local
